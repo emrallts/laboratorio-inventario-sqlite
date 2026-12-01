@@ -1,70 +1,60 @@
-# Laboratorio Inventario SQLite
+# Laboratorio: inventario SQLite
 
-## Estudiante
+Aplicacion movil desarrollada con Flutter y SQLite para administrar productos
+localmente mediante operaciones CRUD.
 
-Nombre completo: **Completar antes de entregar**
-
-**Asignatura:** Tecnicas de Calidad de Software
-
-## Objetivo
-
-Desarrollar una aplicacion movil con Flutter y SQLite para administrar productos mediante operaciones CRUD con persistencia local.
-
-## Tecnologias
-
-- Flutter 3.44.8
-- Dart 3.12.2
-- sqflite 2.4.6
-- path 1.9.1
-- SQLite
-- Android o iOS
+> **Antes de entregar:** completa el nombre del estudiante y la fecha en la
+> [matriz de pruebas](docs/matriz_pruebas.md), y ejecuta los casos que siguen
+> pendientes.
 
 ## Requisitos
 
-- Flutter stable
-- Android Studio o VS Code
-- Android SDK o un dispositivo/iOS configurado
-- Git y GitHub
+- Flutter stable y Dart compatibles con las versiones declaradas en
+  `pubspec.yaml`.
+- Android Studio o VS Code, con Android SDK o un dispositivo Android/iOS
+  configurado.
+- Git.
 
-## Instalacion
+La aplicacion usa `sqflite`; ejecutala en Android o iOS. Windows y Web no estan
+configurados para esta base de datos.
+
+## Instalacion y ejecucion
+
+Desde la raiz del proyecto:
 
 ```bash
 flutter pub get
-```
-
-## Ejecucion
-
-```bash
 flutter devices
 flutter run
 ```
 
-Ejecutar la aplicacion solamente en Android o iOS. No se admite Windows o Web con sqflite sin configuracion adicional.
-
-## Funcionalidades CRUD
-
-- **Create:** registrar nombre, descripcion, precio y cantidad.
-- **Read:** listar productos ordenados alfabeticamente y mostrar el estado vacio.
-- **Update:** editar un producto existente.
-- **Delete:** confirmar la eliminacion mediante dialogo.
-- La base de datos local persiste al cerrar y volver a abrir la aplicacion.
-
-## Analisis
+Para verificar el proyecto:
 
 ```bash
 flutter analyze
 flutter test
 ```
 
+## Funcionalidades
+
+- Alta de productos con nombre, descripcion, precio y cantidad.
+- Consulta ordenada alfabeticamente y estado visible cuando la lista esta vacia.
+- Edicion y eliminacion con confirmacion.
+- Validacion de nombre obligatorio, precio numerico no negativo y cantidad
+  entera no negativa.
+- Persistencia local en `inventario.db`; la base y la tabla `productos` se
+  crean automaticamente al iniciar el acceso a datos.
+
 ## Estructura
 
 ```text
 lib/
   main.dart
-  models/producto.dart
   database/database_helper.dart
-  screens/lista_productos_screen.dart
-  screens/formulario_producto_screen.dart
+  models/producto.dart
+  screens/
+    formulario_producto_screen.dart
+    lista_productos_screen.dart
   widgets/producto_card.dart
 docs/
   matriz_pruebas.md
@@ -72,11 +62,30 @@ docs/
 test/
 ```
 
-## Documentacion y evidencias
+La interfaz delega las operaciones de datos a `DatabaseHelper`; las consultas
+de actualizacion y eliminacion seleccionan por ID.
 
-- [Matriz de pruebas](docs/matriz_pruebas.md)
-- [Evidencias](docs/evidencias/)
+## Pruebas y evidencias
 
-## Conclusiones
+La [matriz de pruebas](docs/matriz_pruebas.md) documenta los 16 casos y su
+estado de ejecucion. Las capturas fueron obtenidas de la aplicacion en un
+emulador Android el 30 de noviembre de 2026:
 
-Completar al finalizar el laboratorio con un resumen de los resultados obtenidos y las dificultades resueltas.
+| Evidencia | Descripcion |
+|---|---|
+| [E1: lista vacia](docs/evidencias/E1_lista_vacia.png) | Inicio y estado sin productos |
+| [E2: formulario](docs/evidencias/E2_formulario.png) | Formulario de registro |
+| [E3: producto registrado](docs/evidencias/E3_producto_registrado.png) | Producto visible en la lista |
+| [E4: edicion](docs/evidencias/E4_edicion.png) | Producto actualizado |
+| [E5: confirmacion](docs/evidencias/E5_confirmar_eliminacion.png) | Dialogo de confirmacion |
+| [E6: validaciones](docs/evidencias/E6_validaciones.png) | Errores al guardar campos obligatorios vacios |
+| [E7: persistencia](docs/evidencias/E7_persistencia.png) | Productos conservados tras cerrar y abrir |
+| [E8: lista vacia tras reinicio](docs/evidencias/E8_lista_vacia_tras_reinicio.png) | Estado vacio conservado tras eliminar y reiniciar |
+
+## Estado de verificacion
+
+- `flutter analyze`: sin problemas.
+- `flutter test`: todos los tests existentes pasaron.
+- Ejecucion Android: la aplicacion inicio correctamente en el emulador.
+- La matriz indica por separado los casos manuales aprobados y los pendientes;
+  no se consideran aprobados casos que no se ejecutaron.
